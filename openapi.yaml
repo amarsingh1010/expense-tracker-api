@@ -1,0 +1,47 @@
+openapi: "3.0.0"
+info:
+  title: Expense Tracker API
+  version: "1.0.0"
+  description: API to track personal expenses
+
+paths:
+  /expenses:
+    get:
+      summary: List all expenses
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+    post:
+      summary: Add a new expense
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount:
+                  type: number
+                category:
+                  type: string
+                description:
+                  type: string
+                date:
+                  type: string
+
+  /expenses/{id}:
+    delete:
+      summary: Delete expense by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+
+  /expenses/summary:
+    get:
+      summary: Total spending by category
